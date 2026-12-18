@@ -70,81 +70,28 @@ export const siteConfig = {
 
 export const pageMetadata = {
   home: {
-    title: "Zevion Labs - Embedded Intelligence Infrastructure",
-    description: "Transform your business with device-native AI. Zevion Labs delivers innovative embedded intelligence technologies that drive growth and efficiency.",
-    keywords: [
-      "AI solutions",
-      "embedded intelligence",
-      "edge ai",
-      "device-native ai",
-      "technology transformation",
-      "business AI",
-      "AI strategy"
-    ],
-    openGraph: {
-      title: "Zevion Labs - Embedded Intelligence Infrastructure",
-      description: "Transform your business with device-native AI. Zevion Labs delivers innovative embedded intelligence technologies that drive growth and efficiency.",
-      url: "https://zevionlabs.com",
-      type: "website",
-    },
-    twitter: {
-      title: "Zevion Labs - Embedded Intelligence Infrastructure",
-      description: "Transform your business with device-native AI. Zevion Labs delivers innovative embedded intelligence technologies that drive growth and efficiency.",
-    },
-    alternates: {
-      canonical: "https://zevionlabs.com",
-    },
+    title: "Zevion Labs - Making GenAI a native capability of hardware",
+    description: "An early-stage research startup building AI that runs on the device itself.",
+    keywords: siteConfig.keywords,
+    openGraph: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "An early-stage research startup building AI that runs on the device itself.", url: "https://zevionlabs.com", type: "website" },
+    twitter: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "An early-stage research startup building AI that runs on the device itself." },
+    alternates: { canonical: "https://zevionlabs.com" },
   },
-  about: {
-    title: "About Zevion Labs - Embedded Intelligence Infrastructure",
-    description: "Learn about Zevion Labs' store, culture, and expertise in embedded AI. We are driven by mission to decouple AI from the cloud.",
-    keywords: [
-      "Zevion Labs",
-      "AI innovation",
-      "embedded AI",
-      "edge intelligence",
-      "technology solutions",
-      "artificial intelligence",
-      "machine learning",
-      "company culture"
-    ],
-    openGraph: {
-      title: "About Zevion Labs - Embedded Intelligence Infrastructure",
-      description: "Learn about Zevion Labs' store, culture, and expertise in embedded AI. We are driven by mission to decouple AI from the cloud.",
-      url: "https://zevionlabs.com/about",
-      type: "website",
-    },
-    twitter: {
-      title: "About Zevion Labs - Embedded Intelligence Infrastructure",
-      description: "Learn about Zevion Labs' store, culture, and expertise in embedded AI. We are driven by mission to decouple AI from the cloud.",
-    },
-    alternates: {
-      canonical: "https://zevionlabs.com/about",
-    },
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Zevion Labs",
-      "description": "Embedded intelligence infrastructure company decoupling AI from the cloud.",
-      "url": "https://zevionlabs.com",
-      "logo": "https://zevionlabs.com/logo.png",
-      "foundingDate": "2024",
-      "numberOfEmployees": "10-20",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "sameAs": [
-        "https://linkedin.com/company/zevion-labs",
-        "https://twitter.com/zevionlabs"
-      ],
-      "knowsAbout": [
-        "Artificial Intelligence",
-        "Embedded Systems",
-        "Edge Computing",
-        "Technology Innovation"
-      ]
-    }
+  emberos: {
+    title: "Ember OS - Zevion Labs",
+    description: "An agentic AI layer for your own operating system: Windows, Linux or macOS.",
+    keywords: siteConfig.keywords,
+    openGraph: { title: "Ember OS - Zevion Labs", description: "An agentic AI layer for your own operating system: Windows, Linux or macOS.", url: "https://zevionlabs.com/ember-os", type: "website" },
+    twitter: { title: "Ember OS - Zevion Labs", description: "An agentic AI layer for your own operating system: Windows, Linux or macOS." },
+    alternates: { canonical: "https://zevionlabs.com/ember-os" },
+  },
+  platform: {
+    title: "Platform - Zevion Labs",
+    description: "Upload your data, pick your hardware and click build: get a custom model that runs on your device.",
+    keywords: siteConfig.keywords,
+    openGraph: { title: "Platform - Zevion Labs", description: "Upload your data, pick your hardware and click build: get a custom model that runs on your device.", url: "https://zevionlabs.com/platform", type: "website" },
+    twitter: { title: "Platform - Zevion Labs", description: "Upload your data, pick your hardware and click build: get a custom model that runs on your device." },
+    alternates: { canonical: "https://zevionlabs.com/platform" },
   },
   blog: {
     title: "AI Insights & Research - Zevion Labs Blog",
@@ -170,31 +117,6 @@ export const pageMetadata = {
     },
     alternates: {
       canonical: "https://zevionlabs.com/blog",
-    },
-  },
-  milestones: {
-    title: "Strategic Roadmap & Milestones - Zevion Labs",
-    description: "Explore the development phases of Zevion Labs. From core model optimization to global fleet scale, track our mission to build the future of embedded AI.",
-    keywords: [
-      "AI roadmap",
-      "technology milestones",
-      "edge AI development",
-      "hardware scaling",
-      "AI deployment phases",
-      "Zevion Labs future"
-    ],
-    openGraph: {
-      title: "Strategic Roadmap & Milestones - Zevion Labs",
-      description: "Explore the development phases of Zevion Labs. From core model optimization to global fleet scale, track our mission to build the future of embedded AI.",
-      url: "https://zevionlabs.com/milestones",
-      type: "website",
-    },
-    twitter: {
-      title: "Strategic Roadmap & Milestones - Zevion Labs",
-      description: "Explore the development phases of Zevion Labs. From core model optimization to global fleet scale, track our mission to build the future of embedded AI.",
-    },
-    alternates: {
-      canonical: "https://zevionlabs.com/milestones",
     },
   },
 };

@@ -25,8 +25,9 @@ function Footer() {
       : "/images/footer-night.png";
 
   const resourceLinks = [
-    { name: "Blogs", href: "blog" },
-    { name: "About", href: "about" },
+    { name: "Ember OS", href: "/ember-os" },
+    { name: "Platform", href: "/platform" },
+    { name: "Research", href: "/blog" },
   ];
 
   const socialLinks = [
