@@ -1,7 +1,7 @@
 "use client";
 
 import { Scene, SvgDefs } from "@/components/hero/art";
-import { HeroScene, STILL_T } from "@/components/hero/scene";
+import { END, HeroScene, KEY_T, VIEWBOX } from "@/components/hero/scene";
 import { useEffect, useRef, useState } from "react";
 
 /** How quickly the shown time catches up with the pointer (higher = tighter). */
@@ -13,13 +13,13 @@ const FADE_MS = 160;
 const EDGE = 0.04;
 
 /**
- * From sand to thought: one wafer gives chips to 4 devices. Each device leaves faint copies of its past
- * and predicts its next moves on the device.
- * At rest, the full image shows the whole history. Over the image, the pointer position selects the
- * time: left edge = sand, right edge = the full image. On touch screens, a horizontal drag does the same.
+ * The catch: a cup falls off a table. The chip in a robot arm predicts where the cup will fall,
+ * the arm gets there first and catches it, with no network.
+ * At rest, the image shows the key moment. Over the image, the pointer position selects the time:
+ * left edge = start, right edge = end. On touch screens, a horizontal drag does the same.
  */
 export function HeroVisual() {
-  const [t, setT] = useState(STILL_T);
+  const [t, setT] = useState(KEY_T);
   const [veil, setVeil] = useState(false);
   const [used, setUsed] = useState(false);
   const [touch, setTouch] = useState(false);
@@ -30,8 +30,8 @@ export function HeroVisual() {
     if (!el) return;
     setTouch(!window.matchMedia("(hover: hover) and (pointer: fine)").matches);
 
-    let target = STILL_T;
-    let shown = STILL_T;
+    let target = KEY_T;
+    let shown = KEY_T;
     let raf = 0;
     let last = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -75,9 +75,9 @@ export function HeroVisual() {
       const r = el.getBoundingClientRect();
       const x = Math.min(1, Math.max(0, ((e.clientX - r.left) / r.width - EDGE) / (1 - 2 * EDGE)));
       setUsed(true);
-      aim(x * STILL_T);
+      aim(x * END);
     };
-    const onRest = () => aim(STILL_T);
+    const onRest = () => aim(KEY_T);
     const onUp = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") onRest();
     };
@@ -104,7 +104,10 @@ export function HeroVisual() {
         ref={box}
         className={`touch-pan-y transition-opacity duration-150 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] ${veil ? "opacity-0" : "opacity-100"}`}
       >
-        <Scene label="The history of a device on one line: sand, a silicon wafer, a chip, a rover, a robot arm, a drone and a phone, with the next devices ahead. Move the pointer across the image to travel through time.">
+        <Scene
+          viewBox={VIEWBOX}
+          label="A cup falls off a table. The chip in a robot arm predicts where the cup will fall, and the arm moves there first and catches it. The device has no network connection."
+        >
           <HeroScene t={t} />
         </Scene>
       </div>

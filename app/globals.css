@@ -72,6 +72,11 @@
   /* Hero animation */
   --ember: oklch(0.66 0.17 48);
   --frame-bg: var(--background);
+
+  /* Product diagrams (Platform, Ember OS) */
+  --panel: var(--card);
+  --panel-border: var(--border);
+  --inset: transparent;
 }
 
 .dark {
@@ -119,6 +124,11 @@
   /* Hero animation */
   --ember: oklch(0.8 0.15 65);
   --frame-bg: var(--background);
+
+  /* Product diagrams: lighter than the page, with visible edges */
+  --panel: oklch(0.23 0.035 260);
+  --panel-border: oklch(0.5 0.035 260);
+  --inset: oklch(0.275 0.035 260);
 }
 
 @theme inline {
@@ -126,6 +136,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+  --color-inset: var(--inset);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);

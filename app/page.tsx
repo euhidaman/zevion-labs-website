@@ -16,8 +16,8 @@ export default function Home() {
               Making GenAI a native capability of hardware.
             </h1>
             <p className="text-label mt-7 max-w-2xl text-lg leading-relaxed md:text-xl lg:text-lg xl:text-xl">
-              We build tiny generative AI and world models that run directly on devices, from
-              laptops and phones to robots and sensors. No cloud in the loop: the hardware itself
+              We are a team of Researchers, trying to build tiny generative AI and world models that
+              run directly on devices, from laptops and phones to robots and sensors. No cloud in the loop: the hardware itself
               understands, reasons and acts. Offline, private and fast.
             </p>
           </div>

@@ -1,17 +1,16 @@
 import type { ReactNode } from "react";
 
 /**
- * Line-art primitives for the hero animation ("sand to thought").
- * Scene coordinates: 640 x 360, shown cropped to x 20–620, y 32–272. Time runs left (past) to right (next).
- * The "now" mark stays fixed at x = NOW; the camera follows the present.
+ * Line-art primitives for the hero animation ("the catch").
+ * Scene coordinates: 640 x 360, with the floor at y = FLOOR.
  */
 
-export const NOW = 360;
-export const GROUND = 262;
+export const FLOOR = 300;
+/** The floor line runs between these x values, and fades out at both ends. */
+export const FLOOR_X0 = 100;
+export const FLOOR_X1 = 560;
 export const EMBER = "var(--ember)";
 const BG = "var(--frame-bg)";
-export const MONO = "var(--font-geist-mono), ui-monospace, monospace";
-export const SANS = "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif";
 
 /** solid = the present, ghost = a past copy, pred = a predicted future copy. */
 export type Look = "solid" | "ghost" | "pred";
@@ -25,47 +24,26 @@ export interface ObjProps {
   op?: number;
 }
 
-const f = (n: number) => Math.round(n * 100) / 100;
-const rad = (d: number) => (d * Math.PI) / 180;
-
-export function rng(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** Many dots as one path: much faster to redraw than one element per dot. */
-export function dotPath(pts: [number, number, number][]) {
-  let d = "";
-  for (const [x, y, r] of pts) {
-    const rr = f(r);
-    d += `M${f(x - r)} ${f(y)}a${rr} ${rr} 0 1 0 ${f(2 * r)} 0a${rr} ${rr} 0 1 0 ${f(-2 * r)} 0`;
-  }
-  return d;
-}
+export const f = (n: number) => Math.round(n * 100) / 100;
+export const rad = (d: number) => (d * Math.PI) / 180;
 
 function Obj({
   x,
-  y = GROUND,
+  y = FLOOR,
   s = 1,
   r = 0,
   look = "solid",
   op = 1,
   children,
 }: ObjProps & { children: ReactNode }) {
-  const sw = 1.4 / s;
+  if (op <= 0.005) return null;
   return (
     <g
-      transform={`translate(${f(x)} ${f(y)}) rotate(${r}) scale(${s})`}
+      transform={`translate(${f(x)} ${f(y)}) rotate(${f(r)}) scale(${s})`}
       opacity={op}
       stroke={look === "pred" ? EMBER : "currentColor"}
       fill={look === "solid" ? BG : "none"}
-      strokeWidth={sw}
+      strokeWidth={1.4 / s}
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeDasharray={look === "pred" ? `${f(3.2 / s)} ${f(2.6 / s)}` : undefined}
@@ -75,244 +53,32 @@ function Obj({
   );
 }
 
-/* ---------- Matter ---------- */
-
-/** A pile of sand on the ground, or a loose cloud of grains (mound = false). count = grains shown. */
-export function Sand({
-  cx,
-  cy = GROUND,
-  rx,
-  ry,
-  n,
-  seed,
-  op = 1,
-  mound = true,
-  count = n,
-}: {
-  cx: number;
-  cy?: number;
-  rx: number;
-  ry: number;
-  n: number;
-  seed: number;
-  op?: number;
-  mound?: boolean;
-  count?: number;
-}) {
-  if (op <= 0.001 || count < 1) return null;
-  const rand = rng(seed);
-  const pts: [number, number, number][] = [];
-  for (let i = 0; i < n; i++) {
-    let x: number;
-    let y: number;
-    if (mound) {
-      const u = rand() * 2 - 1;
-      x = cx + u * rx;
-      y = cy - 1.5 - ry * (1 - u * u) * rand() ** 0.7;
-    } else {
-      const a = rand() * Math.PI * 2;
-      const d = Math.sqrt(rand());
-      x = cx + Math.cos(a) * rx * d;
-      y = cy + Math.sin(a) * ry * d;
-    }
-    const r = 0.55 + rand() * 0.9;
-    if (i < count) pts.push([x, y, r]);
-  }
-  return <path d={dotPath(pts)} fill="currentColor" opacity={op} />;
-}
-
-/** Grains that leave one place and flow along a curve to another. */
-export function SandStream({
-  from,
-  via,
-  to,
-  n,
-  seed,
-  op = 1,
-}: {
-  from: [number, number];
-  via: [number, number];
-  to: [number, number];
-  n: number;
-  seed: number;
-  op?: number;
-}) {
-  const rand = rng(seed);
-  const bands: [number, number, number][][] = [[], [], [], []];
-  for (let i = 0; i < n; i++) {
-    const t = rand();
-    const mt = 1 - t;
-    const x = mt * mt * from[0] + 2 * mt * t * via[0] + t * t * to[0];
-    const y = mt * mt * from[1] + 2 * mt * t * via[1] + t * t * to[1];
-    const j = 10 * Math.sin(t * Math.PI);
-    bands[Math.min(3, Math.floor(t * 4))].push([
-      x + (rand() - 0.5) * j,
-      y + (rand() - 0.5) * j,
-      0.5 + rand() * 0.8,
-    ]);
-  }
-  return (
-    <g fill="currentColor" opacity={op}>
-      {bands.map((b, k) => (
-        <path key={k} d={dotPath(b)} opacity={0.35 + 0.2 * k} />
-      ))}
-    </g>
-  );
-}
-
-/** Grains that rise from a pile and settle into the grid of a wafer (settled: 0..1). */
-export function SandGrid({
-  cx,
-  cy,
-  r,
-  settled,
-  seed,
-}: { cx: number; cy: number; r: number; settled: number; seed: number }) {
-  const rand = rng(seed);
-  const pts: [number, number, number][] = [];
-  const step = 7;
-  for (let gx = -r; gx <= r; gx += step) {
-    for (let gy = -r; gy <= r; gy += step) {
-      if (gx * gx + gy * gy > (r - 3) * (r - 3)) continue;
-      const sx = cx + (rand() - 0.5) * r * 2.6;
-      const sy = GROUND - 2 - rand() * 14;
-      const k = Math.min(1, Math.max(0, settled * 1.25 - rand() * 0.25));
-      const e = 1 - (1 - k) ** 3;
-      pts.push([sx + (cx + gx - sx) * e, sy + (cy + gy - sy) * e, 0.95]);
-    }
-  }
-  return (
-    <g>
-      <circle
-        cx={cx}
-        cy={cy}
-        r={r}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.2}
-        strokeDasharray="2 3"
-        opacity={0.45 * settled}
-      />
-      <path d={dotPath(pts)} fill="currentColor" />
-    </g>
-  );
-}
-
-const DIE = 13;
-
-/** A silicon wafer (r = 60) with a grid of dies. Lifted dies glow in ember. */
-export function Wafer({ lifted = [], ...p }: ObjProps & { lifted?: [number, number][] }) {
-  const R = 60;
-  const dies: ReactNode[] = [];
-  for (let i = -5; i < 5; i++) {
-    for (let j = -5; j < 5; j++) {
-      const xs = [i * DIE, (i + 1) * DIE];
-      const ys = [j * DIE, (j + 1) * DIE];
-      const far =
-        Math.max(...xs.map((x) => Math.abs(x))) ** 2 + Math.max(...ys.map((y) => Math.abs(y))) ** 2;
-      if (far > (R - 4) ** 2) continue;
-      const hot = lifted.some(([a, b]) => a === i && b === j);
-      dies.push(
-        <rect
-          key={`${i},${j}`}
-          x={i * DIE + 1}
-          y={j * DIE + 1}
-          width={DIE - 2}
-          height={DIE - 2}
-          rx={1}
-          strokeWidth={hot ? 1.6 / (p.s ?? 1) : 0.7 / (p.s ?? 1)}
-          {...(hot ? { stroke: EMBER, fill: EMBER, fillOpacity: 0.28 } : {})}
-        />
-      );
-    }
-  }
-  return (
-    <Obj {...p} y={p.y ?? 190}>
-      <path d={`M -5 ${R - 0.2} A ${R} ${R} 0 1 1 5 ${R - 0.2} L 0 ${R - 5} Z`} />
-      {dies}
-    </Obj>
-  );
-}
-
-/** Centre of a die of a wafer placed at (x, y) with scale s. */
-export function dieCentre(
-  x: number,
-  y: number,
-  s: number,
-  [i, j]: [number, number]
-): [number, number] {
-  return [x + (i + 0.5) * DIE * s, y + (j + 0.5) * DIE * s];
-}
-
-/** A chip (40 x 40). glow = the model runs on it. */
-export function Chip({ glow = false, ...p }: ObjProps & { glow?: boolean }) {
-  const pins = [-14, -7, 0, 7, 14];
-  return (
-    <Obj {...p} y={p.y ?? 190}>
-      {glow && <circle r={30} fill={EMBER} stroke="none" opacity={0.35} filter="url(#sb-glow)" />}
-      {pins.map((k) => (
-        <path
-          key={k}
-          d={`M ${k} -20 V -26 M ${k} 20 V 26 M -20 ${k} H -26 M 20 ${k} H 26`}
-          fill="none"
-        />
-      ))}
-      <rect x={-20} y={-20} width={40} height={40} rx={3} />
-      <rect x={-11} y={-11} width={22} height={22} rx={1.5} />
-      {(glow || p.look === "pred") && (
-        <path
-          d="M -11 -4 H -16 V -14 M 11 4 H 16 V 14 M -4 11 V 16 H -14 M 4 -11 V -16 H 14 M -6 -6 H 6 V 6 H -6 Z M 0 -6 V 6 M -6 0 H 6"
-          stroke={EMBER}
-          fill="none"
-          strokeDasharray={p.look === "pred" ? undefined : "none"}
-        />
-      )}
-    </Obj>
-  );
-}
-
-/* ---------- Devices ---------- */
-
-const MARK = (look: Look) => look !== "ghost";
-
-export function Rover({ spin, ...p }: ObjProps & { spin?: number }) {
-  const look = p.look ?? "solid";
-  const sp = spin === undefined ? null : rad(spin);
-  return (
-    <Obj {...p}>
-      <path
-        d="M -20 -18 L -22 -8 M 0 -18 L 0 -8 M 20 -18 L 22 -8 M -22 -36 L -27 -52 M 18 -36 L 18 -58"
-        fill="none"
-      />
-      <circle cx={-27} cy={-53.5} r={1.6} />
-      <rect x={-30} y={-36} width={60} height={18} rx={3} />
-      <rect x={9} y={-67} width={20} height={9} rx={2} />
-      <circle cx={25.5} cy={-62.5} r={2} />
-      {[-22, 0, 22].map((cx) => (
-        <g key={cx}>
-          <circle cx={cx} cy={-8} r={8} />
-          <circle cx={cx} cy={-8} r={2} />
-          {sp !== null && (
-            <path
-              d={`M ${f(cx + 2 * Math.cos(sp))} ${f(-8 + 2 * Math.sin(sp))} L ${f(cx + 7 * Math.cos(sp))} ${f(-8 + 7 * Math.sin(sp))} M ${f(cx - 2 * Math.cos(sp))} ${f(-8 - 2 * Math.sin(sp))} L ${f(cx - 7 * Math.cos(sp))} ${f(-8 - 7 * Math.sin(sp))}`}
-              fill="none"
-            />
-          )}
-        </g>
-      ))}
-      {MARK(look) && (
-        <rect x={-10} y={-31} width={12} height={8} rx={1} fill={EMBER} stroke="none" />
-      )}
-    </Obj>
-  );
-}
-
-/** The lens of a rover at (x, GROUND), for its view cone. */
-export const roverLens = (x: number, s = 1): [number, number] => [x + 25.5 * s, GROUND - 62.5 * s];
+/* ---------- Robot arm ---------- */
 
 const L1 = 72;
 const L2 = 58;
 const SH = 24;
+/** Distance from the wrist to the centre of a held object, along the gripper (unscaled). */
+export const HOLD = 14;
+
+/** Unit vector of an angle (degrees, clockwise, 0 = straight up), in screen coordinates. */
+export const dir = (deg: number): [number, number] => [Math.sin(rad(deg)), -Math.cos(rad(deg))];
+const angleOf = (dx: number, dy: number) => (Math.atan2(dx, -dy) * 180) / Math.PI;
+
+/** Inverse kinematics: the joint angles that put the wrist of an arm (base at bx, scale s) on a screen point. */
+export function armIK(bx: number, s: number, wrist: [number, number]) {
+  const tx = (wrist[0] - bx) / s;
+  const ty = (wrist[1] - FLOOR) / s + SH;
+  const d = Math.min(L1 + L2 - 0.01, Math.max(Math.abs(L1 - L2) + 0.01, Math.hypot(tx, ty)));
+  const phi = Math.atan2(ty, tx);
+  const alpha = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d));
+  const e1: [number, number] = [L1 * Math.cos(phi + alpha), L1 * Math.sin(phi + alpha)];
+  const e2: [number, number] = [L1 * Math.cos(phi - alpha), L1 * Math.sin(phi - alpha)];
+  const e = e1[1] < e2[1] ? e1 : e2;
+  const a1 = angleOf(e[0], e[1]);
+  const b = angleOf(tx - e[0], ty - e[1]);
+  return { a1, a2: b - a1 };
+}
 
 function capsule(ax: number, ay: number, bx: number, by: number, w: number) {
   const dx = bx - ax;
@@ -325,33 +91,50 @@ function capsule(ax: number, ay: number, bx: number, by: number, w: number) {
 
 /**
  * A robot arm. a1 = shoulder angle, a2 = elbow angle (degrees, clockwise, 0 = straight up).
- * grip = gripper direction (absolute degrees); defaults to the forearm direction.
+ * grip = gripper direction (absolute degrees). open = half the gap between the fingers.
+ * glow = how strongly the chip in the base shines (0..1).
  */
-export function Arm({ a1, a2, grip, ...p }: ObjProps & { a1: number; a2: number; grip?: number }) {
+export function Arm({
+  a1,
+  a2,
+  grip,
+  open = 11,
+  glow = 0,
+  ...p
+}: ObjProps & { a1: number; a2: number; grip: number; open?: number; glow?: number }) {
   const look = p.look ?? "solid";
   const sx = 0;
   const sy = -SH;
-  const p1x = sx + L1 * Math.sin(rad(a1));
-  const p1y = sy - L1 * Math.cos(rad(a1));
-  const b = a1 + a2;
-  const p2x = p1x + L2 * Math.sin(rad(b));
-  const p2y = p1y - L2 * Math.cos(rad(b));
-  const g = grip ?? b;
-  const gx = Math.sin(rad(g));
-  const gy = -Math.cos(rad(g));
+  const [u1x, u1y] = dir(a1);
+  const p1x = sx + L1 * u1x;
+  const p1y = sy + L1 * u1y;
+  const [u2x, u2y] = dir(a1 + a2);
+  const p2x = p1x + L2 * u2x;
+  const p2y = p1y + L2 * u2y;
+  const [gx, gy] = dir(grip);
   const px = p2x + gx * 5;
   const py = p2y + gy * 5;
-  const hw = 11;
-  const ax = px - gy * hw;
-  const ay = py + gx * hw;
-  const bx = px + gy * hw;
-  const by = py - gx * hw;
+  const ax = px - gy * open;
+  const ay = py + gx * open;
+  const bx = px + gy * open;
+  const by = py - gx * open;
   const fl = 15;
   return (
     <Obj {...p}>
+      {glow > 0 && (
+        <circle
+          cx={0}
+          cy={-17}
+          r={16}
+          fill={EMBER}
+          stroke="none"
+          opacity={0.55 * glow}
+          filter="url(#sb-glow)"
+        />
+      )}
       <rect x={-24} y={-10} width={48} height={10} rx={2} />
       <path d="M -12 -10 L -9 -24 L 9 -24 L 12 -10 Z" />
-      {MARK(look) && (
+      {look !== "ghost" && (
         <rect x={-5} y={-20} width={10} height={6} rx={1} fill={EMBER} stroke="none" />
       )}
       <path
@@ -367,114 +150,79 @@ export function Arm({ a1, a2, grip, ...p }: ObjProps & { a1: number; a2: number;
   );
 }
 
-/** A cup for the arm to grasp, centred at (x, GROUND). */
-export function Cup({ x, op = 1 }: { x: number; op?: number }) {
+/* ---------- Props ---------- */
+
+/** A cup (20 x 24), centred on (x, y) and turned by r degrees. */
+export function Cup(p: ObjProps) {
   return (
-    <path
-      d={`M ${x - 8} ${GROUND} L ${x - 10} ${GROUND - 22} L ${x + 10} ${GROUND - 22} L ${x + 8} ${GROUND} Z M ${x + 10} ${GROUND - 17} q 7 2 0 10`}
-      fill={BG}
-      stroke="currentColor"
-      strokeWidth={1.4}
-      strokeLinejoin="round"
-      opacity={op}
-    />
+    <Obj {...p}>
+      <path d="M -8 12 L -10 -12 L 10 -12 L 8 12 Z" />
+      <path d="M 10 -7 q 7 2 0 10" fill="none" />
+    </Obj>
   );
 }
 
-export function Drone(p: ObjProps) {
-  const look = p.look ?? "solid";
+/** A ball of radius 7, centred on (x, y). spin = how far it has turned (degrees). */
+export function Ball({
+  x,
+  y,
+  spin = 0,
+  op = 1,
+}: { x: number; y: number; spin?: number; op?: number }) {
+  const [dx, dy] = dir(spin);
   return (
-    <Obj {...p}>
+    <g opacity={op} stroke="currentColor" strokeWidth={1.4} strokeLinecap="round">
+      <circle cx={f(x)} cy={f(y)} r={7} fill={BG} />
       <path
-        d="M -16 0 L -34 -4 M 16 0 L 34 -4 M -34 -4 V -10 M 34 -4 V -10 M -10 6 L -14 15 M 10 6 L 14 15 M -18 15 H -10 M 10 15 H 18"
+        d={`M ${f(x - dx * 7)} ${f(y - dy * 7)} L ${f(x + dx * 7)} ${f(y + dy * 7)}`}
+        fill="none"
+        opacity={0.6}
+      />
+    </g>
+  );
+}
+
+/** A table: top from x0 to x1 at height top, with 2 legs to the floor. */
+export function Table({ x0, x1, top }: { x0: number; x1: number; top: number }) {
+  return (
+    <g stroke="currentColor" strokeWidth={1.4} strokeLinejoin="round" strokeLinecap="round">
+      <rect x={x0} y={top} width={x1 - x0} height={6} rx={1.5} fill={BG} />
+      <path
+        d={`M ${x0 + 16} ${top + 6} V ${FLOOR} M ${x1 - 16} ${top + 6} V ${FLOOR}`}
         fill="none"
       />
-      <ellipse cx={-34} cy={-11} rx={14} ry={2.2} />
-      <ellipse cx={34} cy={-11} rx={14} ry={2.2} />
-      <rect x={-16} y={-6} width={32} height={12} rx={4} />
-      <circle cx={0} cy={9} r={3} />
-      {MARK(look) && <rect x={-5} y={-3} width={10} height={5} rx={1} fill={EMBER} stroke="none" />}
-    </Obj>
+    </g>
   );
 }
 
-/** A phone (112 x 210), centred on (x, y). Screen content is drawn by the caller. */
-export function Phone({ children, ...p }: ObjProps & { children?: ReactNode }) {
-  const look = p.look ?? "solid";
+/** A Wi-Fi symbol with a line through it: no network. */
+export function WifiOff({ x, y, op = 0.6 }: { x: number; y: number; op?: number }) {
+  const arc = (r: number) => {
+    const a = rad(45);
+    return `M ${f(x - r * Math.sin(a))} ${f(y - r * Math.cos(a))} A ${r} ${r} 0 0 1 ${f(x + r * Math.sin(a))} ${f(y - r * Math.cos(a))}`;
+  };
   return (
-    <Obj {...p}>
-      <rect x={-56} y={-105} width={112} height={210} rx={16} />
-      <rect x={-50} y={-97} width={100} height={194} rx={11} fill="none" />
-      {look === "solid" && (
-        <rect x={-12} y={-93} width={24} height={5} rx={2.5} fill="currentColor" stroke="none" />
-      )}
-      {MARK(look) && look !== "solid" && (
-        <rect x={-6} y={-92} width={12} height={3} rx={1} fill={EMBER} stroke="none" />
-      )}
-      {children}
-    </Obj>
-  );
-}
-
-/** A small wearable sensor: the "next device" in the finale. */
-export function NextDevice(p: ObjProps) {
-  return (
-    <Obj {...p}>
-      <path
-        d="M -26 -6 C -34 -6 -34 6 -26 6 M 26 -6 C 34 -6 34 6 26 6 M -12 -14 L -15 -24"
-        fill="none"
-      />
-      <rect x={-22} y={-14} width={44} height={26} rx={8} />
-      <circle cx={8} cy={-1} r={5.5} />
-      <circle cx={-9} cy={-1} r={1.8} />
-    </Obj>
+    <g opacity={op} stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" fill="none">
+      <path d={`${arc(5)} ${arc(10)} ${arc(15)}`} />
+      <circle cx={x} cy={y} r={1.8} fill="currentColor" stroke="none" />
+      <path d={`M ${x - 13} ${y - 16} L ${x + 11} ${y + 4}`} />
+    </g>
   );
 }
 
 /* ---------- Scene furniture ---------- */
 
-export function Ground({ op = 0.14 }: { op?: number }) {
+export function Ground({ op = 0.2 }: { op?: number }) {
   return (
     <line
-      x1={40}
-      y1={GROUND}
-      x2={600}
-      y2={GROUND}
+      x1={FLOOR_X0}
+      y1={FLOOR}
+      x2={FLOOR_X1}
+      y2={FLOOR}
       stroke="url(#sb-ground)"
       strokeWidth={1}
       opacity={op}
     />
-  );
-}
-
-export function Note({
-  x,
-  y,
-  children,
-  ember = false,
-  anchor = "middle",
-  op = 1,
-}: {
-  x: number;
-  y: number;
-  children: ReactNode;
-  ember?: boolean;
-  anchor?: "start" | "middle" | "end";
-  op?: number;
-}) {
-  return (
-    <text
-      x={x}
-      y={y}
-      textAnchor={anchor}
-      fontFamily={MONO}
-      fontSize={9.5}
-      letterSpacing={0.4}
-      fill={ember ? EMBER : "currentColor"}
-      opacity={op}
-    >
-      {children}
-    </text>
   );
 }
 
@@ -486,40 +234,33 @@ export function SvgDefs() {
         <linearGradient
           id="sb-ground"
           gradientUnits="userSpaceOnUse"
-          x1={40}
+          x1={FLOOR_X0}
           y1={0}
-          x2={600}
+          x2={FLOOR_X1}
           y2={0}
         >
           <stop offset={0} stopColor="currentColor" stopOpacity={0} />
-          <stop offset={0.18} stopColor="currentColor" />
-          <stop offset={0.82} stopColor="currentColor" />
+          <stop offset={0.15} stopColor="currentColor" />
+          <stop offset={0.85} stopColor="currentColor" />
           <stop offset={1} stopColor="currentColor" stopOpacity={0} />
         </linearGradient>
         <filter id="sb-glow" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation={7} />
+          <feGaussianBlur stdDeviation={6} />
         </filter>
-        <marker
-          id="sb-arrow"
-          viewBox="0 0 8 8"
-          refX={4}
-          refY={4}
-          markerWidth={7}
-          markerHeight={7}
-          orient="auto"
-        >
-          <path d="M 0 0 L 8 4 L 0 8 Z" fill="currentColor" />
-        </marker>
       </defs>
     </svg>
   );
 }
 
 /** The scene, cropped to the drawings. No background: it sits on the page. */
-export function Scene({ label, children }: { label: string; children: ReactNode }) {
+export function Scene({
+  label,
+  viewBox,
+  children,
+}: { label: string; viewBox: string; children: ReactNode }) {
   return (
     <svg
-      viewBox="20 32 600 240"
+      viewBox={viewBox}
       role="img"
       aria-label={label}
       className="text-heading block h-auto w-full"

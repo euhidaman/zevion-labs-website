@@ -7,54 +7,79 @@ import Link from "next/link";
 export const metadata: Metadata = generatePageMetadata("platform");
 
 const steps = [
-  { title: "Upload your data", text: "Bring the examples your model should learn from: text, images, logs or sensor readings." },
-  { title: "Pick your hardware", text: "Tell us where it has to run, from a laptop to a phone, a robot or a small embedded board." },
-  { title: "Click build", text: "We train, compress and test the model on our GPUs, then hand you a file ready to deploy." },
+  {
+    title: "Upload your data",
+    text: "Bring the examples your model should learn from: text, images, logs or sensor readings.",
+  },
+  {
+    title: "Pick your hardware",
+    text: "Tell us where it has to run, from a laptop to a phone, a robot or a small embedded board.",
+  },
+  {
+    title: "Click build",
+    text: "We train, compress and test the model on our GPUs, then hand you a file ready to deploy.",
+  },
 ];
 
 const benefits = [
-  { title: "No ML team needed", text: "No training code, no GPU cluster, no tuning. The platform does the full pipeline." },
-  { title: "Sized for the device", text: "Every model is compressed to fit the memory and power budget of the hardware you chose." },
-  { title: "Your data stays yours", text: "Your dataset is used only to build your model, and the model is yours to keep." },
+  {
+    title: "No ML team needed",
+    text: "No training code, no GPU cluster, no tuning. The platform does the full pipeline.",
+  },
+  {
+    title: "Sized for the device",
+    text: "Every model is compressed to fit the memory and power budget of the hardware you chose.",
+  },
+  {
+    title: "Your data stays yours",
+    text: "Your dataset is used only to build your model, and the model is yours to keep.",
+  },
 ];
 
 function BuildPreview() {
   return (
-    <div className="border-border bg-card rounded-2xl border shadow-xl" aria-hidden="true">
-      <div className="border-border flex items-center gap-2 border-b px-5 py-3">
+    <div
+      className="border-panel-border bg-panel rounded-2xl border shadow-xl dark:shadow-black/60"
+      aria-hidden="true"
+    >
+      <div className="border-panel-border flex items-center gap-2 border-b px-5 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
         <span className="text-label ml-3 text-xs">New model</span>
       </div>
       <div className="space-y-4 p-5 text-sm md:p-6">
-        <div className="border-border flex items-center gap-3 rounded-lg border border-dashed p-3">
+        <div className="border-panel-border bg-inset flex items-center gap-3 rounded-lg border border-dashed p-3">
           <Upload className="text-label h-4 w-4 shrink-0" />
           <span className="text-heading truncate font-medium">inspection_images.zip</span>
           <span className="text-label ml-auto shrink-0 text-xs">12,400 files</span>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div className="border-border rounded-lg border p-3">
+          <div className="border-panel-border bg-inset rounded-lg border p-3">
             <p className="text-label text-xs">Task</p>
             <p className="text-heading mt-1 font-medium">Defect detection</p>
           </div>
-          <div className="border-border rounded-lg border p-3">
+          <div className="border-panel-border bg-inset rounded-lg border p-3">
             <p className="text-label text-xs">Runs on</p>
             <p className="text-heading mt-1 font-medium">Jetson Orin Nano</p>
           </div>
         </div>
-        <div className="bg-primary text-primary-foreground rounded-lg py-2.5 text-center font-semibold">Build model</div>
+        <div className="bg-primary text-primary-foreground rounded-lg py-2.5 text-center font-semibold">
+          Build model
+        </div>
         <ul className="space-y-2.5 pt-1">
-          {["Training on GPUs", "Compressing to 4-bit", "Testing on target device"].map((label, i) => (
-            <li key={label} className="flex items-center gap-3">
-              {i < 2 ? (
-                <Check className="h-4 w-4 text-emerald-500" />
-              ) : (
-                <Loader2 className="h-4 w-4 animate-spin text-blue-500" />
-              )}
-              <span className={i < 2 ? "text-heading" : "text-label"}>{label}</span>
-            </li>
-          ))}
+          {["Training on GPUs", "Compressing to 4-bit", "Testing on target device"].map(
+            (label, i) => (
+              <li key={label} className="flex items-center gap-3">
+                {i < 2 ? (
+                  <Check className="h-4 w-4 text-emerald-500 dark:text-emerald-400" />
+                ) : (
+                  <Loader2 className="h-4 w-4 animate-spin text-blue-500 dark:text-blue-400" />
+                )}
+                <span className={i < 2 ? "text-heading" : "text-label"}>{label}</span>
+              </li>
+            )
+          )}
         </ul>
       </div>
     </div>
@@ -70,8 +95,8 @@ export default function PlatformPage() {
             Bring your data. Get a model that runs on your device.
           </h1>
           <p className="text-label mt-6 max-w-xl text-lg leading-relaxed">
-            Upload a dataset, choose the hardware, and click build. We train and optimise a custom model on our GPUs
-            and give you back one that runs on-device, for any use case.
+            Upload a dataset, choose the hardware, and click build. We train and optimise a custom
+            model on our GPUs and give you back one that runs on-device, for any use case.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-12 px-6">
@@ -115,7 +140,9 @@ export default function PlatformPage() {
 
       <section className="bg-primary text-primary-foreground mb-10 rounded-3xl px-6 py-14 text-center md:px-12 md:py-20">
         <h2 className="text-3xl font-semibold md:text-4xl">Have data and a device in mind?</h2>
-        <p className="mx-auto mt-4 max-w-xl opacity-80">We are onboarding early users now. Tell us what you want to build.</p>
+        <p className="mx-auto mt-4 max-w-xl opacity-80">
+          We are onboarding early users now. Tell us what you want to build.
+        </p>
         <Button asChild size="lg" variant="secondary" className="mt-8 h-12 px-6">
           <Link href="/#contact">Request early access</Link>
         </Button>
