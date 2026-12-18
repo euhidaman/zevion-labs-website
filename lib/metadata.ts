@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const siteConfig = {
   name: "Zevion Labs",
-  description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
+  description:
+    "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
   url: "https://zevionlabs.com",
   ogImage: "https://res.cloudinary.com/dieth2xb3/image/upload/v1755799085/ssimage_bxr8i6.png",
   logo: "/zevion-logo.png",
@@ -14,7 +15,7 @@ export const siteConfig = {
     "Offline AI",
     "Privacy-First AI",
     "Robotics AI",
-    "Industrial IoT AI"
+    "Industrial IoT AI",
   ],
   authors: [
     {
@@ -41,7 +42,8 @@ export const siteConfig = {
     url: "https://zevionlabs.com",
     siteName: "Zevion Labs",
     title: "Zevion Labs - Embedded Intelligence Infrastructure",
-    description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
+    description:
+      "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
     images: [
       {
         url: "https://res.cloudinary.com/dieth2xb3/image/upload/v1755799085/ssimage_bxr8i6.png",
@@ -54,7 +56,8 @@ export const siteConfig = {
   twitter: {
     card: "summary_large_image",
     title: "Zevion Labs - Embedded Intelligence Infrastructure",
-    description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
+    description:
+      "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
     images: ["https://res.cloudinary.com/dieth2xb3/image/upload/v1755799085/ssimage_bxr8i6.png"],
     creator: "@zevionlabs",
   },
@@ -67,35 +70,68 @@ export const siteConfig = {
   category: "technology",
 };
 
-
 export const pageMetadata = {
   home: {
     title: "Zevion Labs - Making GenAI a native capability of hardware",
-    description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
+    description:
+      "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
     keywords: siteConfig.keywords,
-    openGraph: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.", url: "https://zevionlabs.com", type: "website" },
-    twitter: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop." },
+    openGraph: {
+      title: "Zevion Labs - Making GenAI a native capability of hardware",
+      description:
+        "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
+      url: "https://zevionlabs.com",
+      type: "website",
+    },
+    twitter: {
+      title: "Zevion Labs - Making GenAI a native capability of hardware",
+      description:
+        "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
+    },
     alternates: { canonical: "https://zevionlabs.com" },
   },
   emberos: {
     title: "Ember OS - Zevion Labs",
-    description: "An agentic AI layer for your own operating system: Windows, Linux or macOS.",
+    description:
+      "AI that lives on your computer. Ember OS runs our own models on your device for Windows, macOS and Linux: fast, private, completely local, one-time price.",
     keywords: siteConfig.keywords,
-    openGraph: { title: "Ember OS - Zevion Labs", description: "An agentic AI layer for your own operating system: Windows, Linux or macOS.", url: "https://zevionlabs.com/ember-os", type: "website" },
-    twitter: { title: "Ember OS - Zevion Labs", description: "An agentic AI layer for your own operating system: Windows, Linux or macOS." },
+    openGraph: {
+      title: "Ember OS - Zevion Labs",
+      description:
+        "AI that lives on your computer. Ember OS runs our own models on your device for Windows, macOS and Linux: fast, private, completely local, one-time price.",
+      url: "https://zevionlabs.com/ember-os",
+      type: "website",
+    },
+    twitter: {
+      title: "Ember OS - Zevion Labs",
+      description:
+        "AI that lives on your computer. Ember OS runs our own models on your device for Windows, macOS and Linux: fast, private, completely local, one-time price.",
+    },
     alternates: { canonical: "https://zevionlabs.com/ember-os" },
   },
   platform: {
     title: "Platform - Zevion Labs",
-    description: "Upload your data, pick your hardware and click build: get a custom model that runs on your device.",
+    description:
+      "Upload your data, pick your hardware and click build: get a custom model that runs on your device.",
     keywords: siteConfig.keywords,
-    openGraph: { title: "Platform - Zevion Labs", description: "Upload your data, pick your hardware and click build: get a custom model that runs on your device.", url: "https://zevionlabs.com/platform", type: "website" },
-    twitter: { title: "Platform - Zevion Labs", description: "Upload your data, pick your hardware and click build: get a custom model that runs on your device." },
+    openGraph: {
+      title: "Platform - Zevion Labs",
+      description:
+        "Upload your data, pick your hardware and click build: get a custom model that runs on your device.",
+      url: "https://zevionlabs.com/platform",
+      type: "website",
+    },
+    twitter: {
+      title: "Platform - Zevion Labs",
+      description:
+        "Upload your data, pick your hardware and click build: get a custom model that runs on your device.",
+    },
     alternates: { canonical: "https://zevionlabs.com/platform" },
   },
   blog: {
     title: "AI Insights & Research - Zevion Labs Blog",
-    description: "Stay updated with the latest trends, research, and insights in embedded intelligence, edge AI, and emerging technologies.",
+    description:
+      "Stay updated with the latest trends, research, and insights in embedded intelligence, edge AI, and emerging technologies.",
     keywords: [
       "AI blog",
       "embedded intelligence insights",
@@ -103,17 +139,19 @@ export const pageMetadata = {
       "AI trends",
       "technology insights",
       "AI articles",
-      "ML engineering"
+      "ML engineering",
     ],
     openGraph: {
       title: "AI Insights & Research - Zevion Labs Blog",
-      description: "Stay updated with the latest trends, research, and insights in embedded intelligence, edge AI, and emerging technologies.",
+      description:
+        "Stay updated with the latest trends, research, and insights in embedded intelligence, edge AI, and emerging technologies.",
       url: "https://zevionlabs.com/blog",
       type: "website",
     },
     twitter: {
       title: "AI Insights & Research - Zevion Labs Blog",
-      description: "Stay updated with the latest trends, research, and insights in embedded intelligence, edge AI, and emerging technologies.",
+      description:
+        "Stay updated with the latest trends, research, and insights in embedded intelligence, edge AI, and emerging technologies.",
     },
     alternates: {
       canonical: "https://zevionlabs.com/blog",
@@ -146,7 +184,6 @@ export function generatePageMetadata(
   };
 }
 
-
 export function generateBlogPostMetadata(
   title: string,
   description: string,
@@ -164,7 +201,7 @@ export function generateBlogPostMetadata(
       ...siteConfig.keywords,
       "AI blog post",
       "artificial intelligence article",
-      "machine learning insights"
+      "machine learning insights",
     ],
     openGraph: {
       ...siteConfig.openGraph,
@@ -194,7 +231,6 @@ export function generateBlogPostMetadata(
     robots: siteConfig.robots,
   };
 }
-
 
 export function generateBlogPostStructuredData(
   title: string,
@@ -229,7 +265,6 @@ export function generateBlogPostStructuredData(
     },
   };
 }
-
 
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

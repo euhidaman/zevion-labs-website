@@ -78,6 +78,13 @@
   --panel-border: var(--border);
   --inset: transparent;
 
+  /* Brand highlight: the logo's colour as seen in this theme (orange) */
+  --brand-tint: #fff4ee;
+  --brand-line: #f2a07e;
+  --brand-ink: #9a3412;
+  --brand-icon: #eb4a0e;
+  --brand-glow: rgba(235, 74, 14, 0.22);
+
 }
 
 .dark {
@@ -130,6 +137,13 @@
   --panel: oklch(0.23 0.035 260);
   --panel-border: oklch(0.5 0.035 260);
   --inset: oklch(0.275 0.035 260);
+
+  /* Brand highlight: the logo's colour as seen in this theme (the inverted logo is sky blue) */
+  --brand-tint: oklch(0.34 0.075 235);
+  --brand-line: #38bdf8;
+  --brand-ink: #f0f9ff;
+  --brand-icon: #7dd3fc;
+  --brand-glow: rgba(56, 189, 248, 0.4);
 
 }
 
