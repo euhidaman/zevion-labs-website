@@ -218,11 +218,7 @@ export default function EmberOSPage() {
       {/* Hero */}
       <section className="animate-in fade-in slide-in-from-bottom-4 grid items-center gap-12 pt-36 pb-20 duration-700 md:pt-44 lg:grid-cols-2 lg:gap-16">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-line)] bg-[var(--brand-tint)] px-3 py-1 text-xs font-medium text-[var(--brand-ink)]">
-            <Sparkles className="h-3.5 w-3.5 text-[var(--brand-icon)]" aria-hidden="true" />
-            Ember OS
-          </span>
-          <h1 className="text-heading mt-5 text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="text-heading text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             AI that lives on your computer.
           </h1>
           <p className="text-label mt-6 max-w-xl text-lg leading-relaxed">
