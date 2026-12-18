@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const siteConfig = {
   name: "Zevion Labs",
-  description: "Device-native intelligence. We build the infrastructure for embedded AI.",
+  description: "Zevion Labs is a team of researchers building tiny generative AI and world models that run directly on your devices. Offline, private and fast.",
   url: "https://zevionlabs.com",
   ogImage: "https://res.cloudinary.com/dieth2xb3/image/upload/v1755799085/ssimage_bxr8i6.png",
   logo: "/zevion-logo.png",
@@ -41,7 +41,7 @@ export const siteConfig = {
     url: "https://zevionlabs.com",
     siteName: "Zevion Labs",
     title: "Zevion Labs - Embedded Intelligence Infrastructure",
-    description: "Device-native intelligence. We build the infrastructure for embedded AI.",
+    description: "Zevion Labs is a team of researchers building tiny generative AI and world models that run directly on your devices. Offline, private and fast.",
     images: [
       {
         url: "https://res.cloudinary.com/dieth2xb3/image/upload/v1755799085/ssimage_bxr8i6.png",
@@ -54,7 +54,7 @@ export const siteConfig = {
   twitter: {
     card: "summary_large_image",
     title: "Zevion Labs - Embedded Intelligence Infrastructure",
-    description: "Device-native intelligence. We build the infrastructure for embedded AI.",
+    description: "Zevion Labs is a team of researchers building tiny generative AI and world models that run directly on your devices. Offline, private and fast.",
     images: ["https://res.cloudinary.com/dieth2xb3/image/upload/v1755799085/ssimage_bxr8i6.png"],
     creator: "@zevionlabs",
   },
@@ -71,10 +71,10 @@ export const siteConfig = {
 export const pageMetadata = {
   home: {
     title: "Zevion Labs - Making GenAI a native capability of hardware",
-    description: "An early-stage research startup building AI that runs on the device itself.",
+    description: "Zevion Labs is a team of researchers building tiny generative AI and world models that run directly on your devices. Offline, private and fast.",
     keywords: siteConfig.keywords,
-    openGraph: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "An early-stage research startup building AI that runs on the device itself.", url: "https://zevionlabs.com", type: "website" },
-    twitter: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "An early-stage research startup building AI that runs on the device itself." },
+    openGraph: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "Zevion Labs is a team of researchers building tiny generative AI and world models that run directly on your devices. Offline, private and fast.", url: "https://zevionlabs.com", type: "website" },
+    twitter: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "Zevion Labs is a team of researchers building tiny generative AI and world models that run directly on your devices. Offline, private and fast." },
     alternates: { canonical: "https://zevionlabs.com" },
   },
   emberos: {
