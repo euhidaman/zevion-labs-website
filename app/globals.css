@@ -68,6 +68,10 @@
   --text-label: rgb(102, 110, 125);
   --text-tag: rgb(102, 110, 125);
   --text-tag-bg: rgb(239, 241, 246);
+
+  /* Hero animation */
+  --ember: oklch(0.66 0.17 48);
+  --frame-bg: var(--background);
 }
 
 .dark {
@@ -111,6 +115,10 @@
   --text-label: rgb(148, 163, 184);
   --text-tag: rgb(148, 163, 184);
   --text-tag-bg: oklch(0.20 0.05 260);
+
+  /* Hero animation */
+  --ember: oklch(0.8 0.15 65);
+  --frame-bg: var(--background);
 }
 
 @theme inline {
