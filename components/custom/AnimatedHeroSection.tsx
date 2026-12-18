@@ -78,7 +78,7 @@ export function AnimatedHeroSection({ post }: AnimatedHeroSectionProps) {
             decoding="sync"
           />
           {/* Dark overlay for better text readability */}
-          <div className="absolute inset-0 bg-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/60 to-black/70" />
         </div>
       )}
 

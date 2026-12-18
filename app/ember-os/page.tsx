@@ -16,7 +16,7 @@ const platforms = ["Windows", "macOS", "Linux"];
 
 export default function EmberOSPage() {
   return (
-    <main id="main-content" className="mx-auto max-w-7xl px-5 md:px-8">
+    <main id="main-content" className="mx-auto max-w-6xl px-5 md:px-8">
       <section className="animate-in fade-in slide-in-from-bottom-4 grid items-center gap-12 pt-36 pb-20 duration-700 md:pt-44 lg:grid-cols-[2fr_3fr]">
         <div>
           <h1 className="text-heading text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
