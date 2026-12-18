@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const siteConfig = {
   name: "Zevion Labs",
-  description: "Bridging the gap between GenAI and the edge. Zevion Labs builds tiny generative AI and world models that run on-device: offline, private and fast.",
+  description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
   url: "https://zevionlabs.com",
   ogImage: "https://res.cloudinary.com/dieth2xb3/image/upload/v1755799085/ssimage_bxr8i6.png",
   logo: "/zevion-logo.png",
@@ -41,7 +41,7 @@ export const siteConfig = {
     url: "https://zevionlabs.com",
     siteName: "Zevion Labs",
     title: "Zevion Labs - Embedded Intelligence Infrastructure",
-    description: "Bridging the gap between GenAI and the edge. Zevion Labs builds tiny generative AI and world models that run on-device: offline, private and fast.",
+    description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
     images: [
       {
         url: "https://res.cloudinary.com/dieth2xb3/image/upload/v1755799085/ssimage_bxr8i6.png",
@@ -54,7 +54,7 @@ export const siteConfig = {
   twitter: {
     card: "summary_large_image",
     title: "Zevion Labs - Embedded Intelligence Infrastructure",
-    description: "Bridging the gap between GenAI and the edge. Zevion Labs builds tiny generative AI and world models that run on-device: offline, private and fast.",
+    description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
     images: ["https://res.cloudinary.com/dieth2xb3/image/upload/v1755799085/ssimage_bxr8i6.png"],
     creator: "@zevionlabs",
   },
@@ -71,10 +71,10 @@ export const siteConfig = {
 export const pageMetadata = {
   home: {
     title: "Zevion Labs - Making GenAI a native capability of hardware",
-    description: "Bridging the gap between GenAI and the edge. Zevion Labs builds tiny generative AI and world models that run on-device: offline, private and fast.",
+    description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.",
     keywords: siteConfig.keywords,
-    openGraph: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "Bridging the gap between GenAI and the edge. Zevion Labs builds tiny generative AI and world models that run on-device: offline, private and fast.", url: "https://zevionlabs.com", type: "website" },
-    twitter: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "Bridging the gap between GenAI and the edge. Zevion Labs builds tiny generative AI and world models that run on-device: offline, private and fast." },
+    openGraph: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop.", url: "https://zevionlabs.com", type: "website" },
+    twitter: { title: "Zevion Labs - Making GenAI a native capability of hardware", description: "Bridging the gap between GenAI and the edge: tiny generative AI and world models that run on your own hardware, with no cloud in the loop." },
     alternates: { canonical: "https://zevionlabs.com" },
   },
   emberos: {
