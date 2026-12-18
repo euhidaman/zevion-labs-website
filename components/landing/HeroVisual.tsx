@@ -1,7 +1,7 @@
 "use client";
 
-import { Scene, SvgDefs } from "@/components/hero/art";
-import { END, HeroScene, KEY_T, VIEWBOX } from "@/components/hero/scene";
+import { Scene } from "@/components/hero/art";
+import { END, HeroDefs, HeroScene, KEY_T, VIEWBOX } from "@/components/hero/scene";
 import { useEffect, useRef, useState } from "react";
 
 /** How quickly the shown time catches up with the pointer (higher = tighter). */
@@ -13,8 +13,8 @@ const FADE_MS = 160;
 const EDGE = 0.04;
 
 /**
- * The catch: a cup falls off a table. The chip in a robot arm predicts where the cup will fall,
- * the arm gets there first and catches it, with no network.
+ * The satellite: behind the Moon, a satellite loses its link to Earth. Debris comes toward it.
+ * The chip on board predicts the hit and plans an escape, and the satellite climbs to a safe orbit.
  * At rest, the image shows the key moment. Over the image, the pointer position selects the time:
  * left edge = start, right edge = end. On touch screens, a horizontal drag does the same.
  */
@@ -99,14 +99,14 @@ export function HeroVisual() {
 
   return (
     <div className="text-heading relative w-full">
-      <SvgDefs />
+      <HeroDefs />
       <div
         ref={box}
         className={`touch-pan-y transition-opacity duration-150 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] ${veil ? "opacity-0" : "opacity-100"}`}
       >
         <Scene
           viewBox={VIEWBOX}
-          label="A cup falls off a table. The chip in a robot arm predicts where the cup will fall, and the arm moves there first and catches it. The device has no network connection."
+          label="A satellite orbits the Moon and loses its link to Earth. Debris comes toward it. The chip on board predicts the hit, and the satellite fires its thruster and climbs to a safe orbit before the debris arrives."
         >
           <HeroScene t={t} />
         </Scene>
